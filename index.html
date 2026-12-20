@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coopérative Fizoukena — Miel et amlou d'Adassil</title>
+<meta name="claude:search" content="Site vitrine d'une coopérative agricole marocaine qui vend du miel, du pollen et de l'amlou. Disponible en français, anglais, espagnol et arabe. Présente les cinq produits avec leurs prix, l'histoire de la coopérative, un formulaire de commande et les moyens de la contacter. Style chaleureux, tons miel, terre cuite et vert olive.">
+<style>
+:root{--miel:#d9962b;--miel-d:#a8680f;--terre:#b8694e;--olive:#2f4a35;--creme:#fbf5e8;--sable:#f1e6cc;--ink:#2b2418;--muted:#6d6250}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--creme);line-height:1.65;font-size:17px}
+h1,h2,h3{font-weight:700;line-height:1.2}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap">
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(251,245,232,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--sable)}
+.nav{max-width:1100px;margin:auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;color:var(--olive);font-size:1.15rem;letter-spacing:.04em}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+nav ul{list-style:none;padding:0;display:flex;gap:22px;font-family:system-ui,sans-serif;font-size:.92rem}
+nav a{text-decoration:none;color:var(--ink);padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--miel)}
+@media(max-width:720px){nav ul{gap:12px;font-size:.8rem}.brand span{display:none}}
+</style>
+<header><div class="nav">
+<a class="brand" href="#accueil"><img src="img/logo.jpg" data-i18n-alt="alt_logo"><span>FIZOUKENA</span></a>
+<div class="lang" role="group" aria-label="Langue / Language / Idioma / اللغة"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="ar" lang="ar">عربي</button></div>
+<nav><ul><li><a href="#produits" data-i18n="nav_products"></a></li><li><a href="#histoire" data-i18n="nav_story"></a></li><li><a href="#commander" data-i18n="nav_order"></a></li><li><a href="#contact" data-i18n="nav_contact"></a></li></ul></nav>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:78vh;display:grid;align-items:center;color:#fff;background:linear-gradient(100deg,rgba(30,22,10,.82) 15%,rgba(30,22,10,.2)),url(img/terroir.jpg) center/cover}
+.hero .in{max-width:1100px;margin:auto;padding:70px 22px}
+.eyebrow{font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;color:#f3c872;margin-bottom:14px}
+.hero h1{font-size:clamp(2.2rem,6vw,4.1rem);max-width:15ch}
+.hero p{max-width:50ch;margin:20px 0 30px;font-size:1.15rem;color:#f6ecd8}
+.btn{display:inline-block;font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;padding:13px 26px;border-radius:999px;text-decoration:none;background:var(--miel);color:#2b1c04;margin:0 10px 10px 0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+</style>
+<style>
+.nav{flex-wrap:wrap}
+.lang{display:flex;gap:4px;font-family:system-ui,sans-serif}
+.lang button{border:1.5px solid #e0cfa6;background:#fff;color:var(--ink);font:600 .8rem system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+@media(max-width:720px){nav{order:3;width:100%}nav ul{justify-content:center;flex-wrap:wrap}}
+html[lang=ar] *{font-family:'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif;letter-spacing:0!important;text-transform:none!important}
+html[lang=ar] body{font-size:18px}
+[dir=rtl] .hero{background:linear-gradient(260deg,rgba(30,22,10,.82) 15%,rgba(30,22,10,.2)),url(img/terroir.jpg) center/cover}
+[dir=rtl] .stand ul{margin:16px 18px 0 0}
+[dir=rtl] .cgrid{text-align:right}
+[dir=rtl] .band li::before{content:"✦ "}
+</style>
+<section class="hero" id="accueil"><div class="in">
+<div class="eyebrow" data-i18n="hero_eyebrow"></div>
+<h1 data-i18n="hero_h1"></h1>
+<p data-i18n="hero_p"></p>
+<a class="btn" href="#produits" data-i18n="hero_b1"></a><a class="btn ghost" href="#commander" data-i18n="hero_b2"></a>
+</div></section>
+
+<style>
+.band{background:var(--olive);color:#f4ead2;font-family:system-ui,sans-serif}
+.band ul{max-width:1100px;margin:auto;padding:16px 22px;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;font-size:.92rem}
+.band li::before{content:"✦ ";color:var(--miel)}
+</style>
+<div class="band"><ul><li data-i18n="band1"></li><li data-i18n="band2"></li><li data-i18n="band3"></li><li data-i18n="band4"></li></ul></div>
+
+<style>
+section.s{max-width:1100px;margin:auto;padding:84px 22px}
+.s h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--olive)}
+.s .lead{color:var(--muted);max-width:60ch;margin:10px 0 40px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.pcard{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 26px rgba(80,55,15,.09)}
+.pcard img{width:100%;height:340px;object-fit:cover;display:block}
+.pcard .b{padding:22px 24px 26px}
+.pcard h3{font-size:1.35rem;color:var(--terre);margin-bottom:12px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px dashed #e4d4ae;font-family:system-ui,sans-serif;font-size:.97rem}
+.price b{font-size:1.1rem;color:var(--miel-d);white-space:nowrap}
+.note{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin-top:22px}
+</style>
+<section class="s" id="produits">
+<div class="eyebrow" style="color:var(--terre)" data-i18n="prod_eyebrow"></div>
+<h2 data-i18n="prod_h2"></h2>
+<p class="lead" data-i18n="prod_lead"></p>
+<div class="pgrid">
+<article class="pcard"><img src="img/miels.jpg" data-i18n-alt="alt_miels" loading="lazy"><div class="b"><h3 data-i18n="c1_title"></h3>
+<div class="price"><span data-i18n="p1"></span><b>500 DH</b></div>
+<div class="price"><span data-i18n="p2"></span><b>200 DH</b></div>
+<div class="price"><span data-i18n="p3"></span><b>150 DH</b></div></div></article>
+<article class="pcard"><img src="img/amlou.jpg" data-i18n-alt="alt_amlou" loading="lazy"><div class="b"><h3 data-i18n="c2_title"></h3>
+<div class="price"><span data-i18n="p4"></span><b>150 DH</b></div>
+<div class="price"><span data-i18n="p5"></span><b>40 DH</b></div>
+<p class="note" style="margin-top:14px" data-i18n="amlou_note"></p></div></article>
+</div>
+<p class="note" data-i18n="prices_note"></p>
+</section>
+
+<style>
+.hist{background:var(--sable)}
+.hist .wrap{max-width:1100px;margin:auto;padding:84px 22px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hist h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--olive);margin-bottom:18px}
+.hist p+p{margin-top:14px}
+.hist img{width:100%;border-radius:18px;box-shadow:0 8px 28px rgba(80,55,15,.18);transform:rotate(1.5deg)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;font-family:system-ui,sans-serif;font-size:.9rem}
+.vals div{background:#fff;border-radius:12px;padding:14px}
+.vals b{display:block;color:var(--terre);margin-bottom:2px}
+@media(max-width:800px){.hist .wrap{grid-template-columns:1fr}.vals{grid-template-columns:1fr}}
+</style>
+<section class="hist" id="histoire"><div class="wrap">
+<div>
+<div class="eyebrow" style="color:var(--terre)" data-i18n="st_eyebrow"></div>
+<h2 data-i18n="st_h2"></h2>
+<p data-i18n="st_p1"></p>
+<p data-i18n="st_p2"></p>
+<div class="vals"><div><b data-i18n="v1t"></b><span data-i18n="v1d"></span></div><div><b data-i18n="v2t"></b><span data-i18n="v2d"></span></div><div><b data-i18n="v3t"></b><span data-i18n="v3d"></span></div></div>
+</div>
+<img src="img/carte.jpg" data-i18n-alt="alt_carte" loading="lazy">
+</div></section>
+
+<style>
+.terroir{position:relative;color:#fff;background:linear-gradient(rgba(25,30,20,.55),rgba(25,30,20,.65)),url(img/terroir.jpg) center/cover fixed;text-align:center}
+.terroir .in{max-width:760px;margin:auto;padding:110px 22px}
+.terroir h2{font-size:clamp(1.8rem,4.5vw,2.8rem);margin-bottom:16px}
+.terroir p{font-size:1.15rem;color:#f4ead2}
+</style>
+<section class="terroir" id="terroir"><div class="in">
+<div class="eyebrow" data-i18n="te_eyebrow"></div>
+<h2 data-i18n="te_h2"></h2>
+<p data-i18n="te_p"></p>
+</div></section>
+
+<style>
+.stand{max-width:1100px;margin:auto;padding:84px 22px;display:grid;grid-template-columns:.95fr 1.05fr;gap:46px;align-items:center}
+.stand img{width:100%;border-radius:18px;box-shadow:0 8px 28px rgba(80,55,15,.16)}
+.stand h2{font-size:clamp(1.7rem,3.8vw,2.3rem);color:var(--olive);margin-bottom:14px}
+.stand ul{margin:16px 0 0 18px;font-family:system-ui,sans-serif;font-size:.96rem}
+.stand li{margin-bottom:6px}
+.cap{font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:8px}
+@media(max-width:800px){.stand{grid-template-columns:1fr}}
+</style>
+<section class="stand" id="stands"><div>
+<div class="eyebrow" style="color:var(--terre)" data-i18n="sd_eyebrow"></div>
+<h2 data-i18n="sd_h2"></h2>
+<p data-i18n="sd_p"></p>
+<ul><li data-i18n="sd_l1"></li><li data-i18n="sd_l2"></li><li data-i18n="sd_l3"></li></ul></div>
+<div><img src="img/stand.jpg" data-i18n-alt="alt_stand" loading="lazy"><div class="cap" data-i18n="sd_cap"></div></div>
+</section>
+
+<style>
+.order{background:var(--sable)}
+.order .wrap{max-width:860px;margin:auto;padding:84px 22px}
+.order h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--olive)}
+.order .lead{color:var(--muted);margin:10px 0 28px;max-width:60ch}
+.form{background:#fff;border-radius:18px;box-shadow:0 6px 26px rgba(80,55,15,.1);padding:26px 28px;font-family:system-ui,sans-serif}
+.form h3{font-size:1rem;color:var(--terre);margin-bottom:6px}
+.oline{display:grid;grid-template-columns:1fr auto 84px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed #e4d4ae}
+.oline .nm{font-weight:600}.oline .up{color:var(--muted);font-size:.85rem}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--miel);background:#fff;font-size:1.15rem;line-height:1;cursor:pointer;color:var(--miel-d)}
+.step input{width:50px;text-align:center;font-weight:700;padding:7px 2px}
+.lt{text-align:end;font-weight:600;color:var(--miel-d);white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:700;color:var(--olive);padding:16px 0 4px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.fields .full{grid-column:1/-1}
+.form label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:5px}
+.form input,.form select,.form textarea{width:100%;padding:11px 12px;border:1.5px solid #dccdaa;border-radius:10px;font:inherit;font-size:.95rem;background:#fffdf8;color:var(--ink)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--miel);outline-offset:1px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.err{color:#a63b2a;font-size:.88rem;min-height:1.3em;margin-top:10px}
+.fee{font-size:.82rem;color:var(--muted);margin-top:4px}
+.sub{margin-top:14px;border:0;cursor:pointer;font:600 1rem system-ui,sans-serif;background:var(--olive);color:#fff;padding:14px 30px;border-radius:999px}
+.sub:disabled{opacity:.6;cursor:wait}
+.done{display:none;background:#fff;border-radius:18px;box-shadow:0 6px 26px rgba(80,55,15,.1);padding:30px;font-family:system-ui,sans-serif}
+.done h3{font-family:inherit;font-size:1.5rem;color:var(--olive);margin-bottom:8px}
+.done .ref{font-size:.85rem;color:var(--muted);margin:14px 0 6px}
+.done ul{list-style:none;padding:0;margin:0 0 6px}
+.done li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e4d4ae}
+.done .btns{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.done .btn{margin:0}.done .btn.alt{background:transparent;border:1.5px solid var(--olive);color:var(--olive)}
+@media(max-width:640px){.fields{grid-template-columns:1fr}.oline{grid-template-columns:1fr auto}.oline .lt{grid-column:1/-1;text-align:start}}
+</style>
+<section class="order" id="commander"><div class="wrap">
+<div class="eyebrow" style="color:var(--terre)" data-i18n="or_eyebrow"></div>
+<h2 data-i18n="or_h2"></h2>
+<p class="lead" data-i18n="or_lead"></p>
+<form class="form" id="orderForm" novalidate autocomplete="on">
+<h3 data-i18n="or_products"></h3>
+<div id="olines"></div>
+<div class="tot"><span data-i18n="or_total"></span><span id="grand">0</span></div>
+<p class="fee" data-i18n="or_fee"></p>
+<div class="fields">
+<div><label for="o-name" data-i18n="or_name"></label><input id="o-name" name="name" autocomplete="name" maxlength="80"></div>
+<div><label for="o-phone" data-i18n="or_phone"></label><input id="o-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" dir="ltr"></div>
+<div class="full"><label for="o-addr" data-i18n="or_addr"></label><input id="o-addr" name="address" autocomplete="street-address" maxlength="160"></div>
+<div><label for="o-pay" data-i18n="or_pay"></label><select id="o-pay"><option value="Espèces" data-i18n="pay_cash"></option><option value="Carte" data-i18n="pay_card"></option><option value="Virement" data-i18n="pay_transfer"></option><option value="Autre" data-i18n="pay_other"></option></select></div>
+<div class="full"><label for="o-notes" data-i18n="or_notes"></label><textarea id="o-notes" rows="2" maxlength="200"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="o-hp">Website</label><input id="o-hp" tabindex="-1" autocomplete="off"></div>
+</div>
+<div class="err" id="err" role="alert"></div>
+<button class="sub" type="submit" id="submitBtn" data-i18n="or_submit"></button>
+</form>
+<div class="done" id="done" aria-live="polite">
+<h3 id="doneT"></h3><p id="doneP"></p>
+<div class="ref"><span data-i18n="done_ref"></span> <b id="doneRef"></b></div>
+<ul id="doneList"></ul>
+<div class="btns"><a class="btn" id="waBtn" href="#" data-i18n="done_wa"></a><button type="button" class="btn alt" id="copyBtn" data-i18n="done_copy"></button><button type="button" class="btn alt" id="newBtn" data-i18n="done_new"></button></div>
+</div>
+</div></section>
+
+<style>
+.contact{background:var(--olive);color:#f4ead2}
+.contact .wrap{max-width:1100px;margin:auto;padding:84px 22px;text-align:center}
+.contact h2{font-size:clamp(1.8rem,4vw,2.5rem);color:#fff}
+.contact .lead{margin:10px auto 36px;max-width:56ch}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;text-align:left}
+.cc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px;text-decoration:none;font-family:system-ui,sans-serif;transition:background .2s}
+.cc:hover{background:rgba(255,255,255,.15)}
+.cc small{display:block;text-transform:uppercase;letter-spacing:.14em;color:#f3c872;font-size:.72rem;margin-bottom:6px}
+.cc span{font-size:1.02rem;word-break:break-word}
+.addr{margin-top:34px;font-size:.95rem;color:#d9ceb2}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+<div class="eyebrow" data-i18n="ct_eyebrow"></div>
+<h2 data-i18n="ct_h2"></h2>
+<p class="lead" data-i18n="ct_lead"></p>
+<div class="cgrid">
+<a class="cc" href="https://wa.me/212751115170"><small data-i18n="ct_wa"></small><span>07 51 11 51 70</span></a>
+<a class="cc" href="mailto:fizoukenacooperative@gmail.com"><small data-i18n="ct_mail"></small><span>fizoukenacooperative@gmail.com</span></a>
+<a class="cc" href="https://www.instagram.com/cooperative.fizoukena/"><small>Instagram</small><span>@cooperative.fizoukena</span></a>
+</div>
+<p class="addr" data-i18n="ct_addr"></p>
+</div></section>
+
+<style>
+footer{background:#1f3224;color:#bfb497;font-family:system-ui,sans-serif;font-size:.82rem;text-align:center;padding:24px 22px}
+footer a{color:#e8c27a}
+</style>
+<footer data-i18n="foot"></footer>
+
+<script>
+/* URL de réception des commandes (Google Apps Script, fichier Fizoukena_reception_commandes.gs).
+   Tant qu'elle est vide, le site prépare la commande et propose l'envoi par WhatsApp. */
+const ORDER_ENDPOINT="";
+const WA_NUMBER="212751115170";
+const PRODUCTS=[{code:"P001",key:"p1",fr:"Miel d'herbes",price:500},{code:"P002",key:"p2",fr:"Miel de caroube",price:200},{code:"P003",key:"p3",fr:"Miel de citronnier",price:150},{code:"P004",key:"p4",fr:"Amlou aux amandes",price:150},{code:"P005",key:"p5",fr:"Amlou aux cacahuètes",price:40}];
+const T={
+fr:{title:"Coopérative Fizoukena — Miel et amlou d'Adassil",
+nav_products:"Produits",nav_story:"Notre histoire",nav_order:"Commander",nav_contact:"Contact",
+hero_eyebrow:"Coopérative agricole · Adassil, Chichaoua",hero_h1:"Une goutte de miel, un savoir-faire du terroir",
+hero_p:"Miel de thym, de caroube et de citronnier, pollen et amlou aux amandes : des produits naturels, authentiques et de qualité, issus des montagnes d'Adassil.",
+hero_b1:"Découvrir nos produits",hero_b2:"Commander",
+band1:"100 % naturel",band2:"Sans conservateurs",band3:"Produits du terroir d'Adassil",band4:"Savoir-faire transmis par les familles de la région",
+prod_eyebrow:"Nos produits",prod_h2:"Du rucher à votre table",prod_lead:"Chaque pot raconte la montagne : le thym parfumé pour le miel, les amandes et l'huile d'argan pour l'amlou.",
+alt_miels:"Pots de miel et de pollen devant les montagnes enneigées",alt_amlou:"Pots d'amlou dans deux formats",
+c1_title:"Miels & pollen",c2_title:"Amlou",p1:"Miel d'herbes",p2:"Miel de caroube",p3:"Miel de citronnier",p4:"Amlou aux amandes",p5:"Amlou aux cacahuètes",
+amlou_note:"Disponible en deux formats. Dégustation offerte sur nos stands.",
+prices_note:"Prix confirmés avec la coopérative le 12 décembre 2026. Commandez en ligne ci-dessous : la coopérative vous confirme la disponibilité et la livraison.",
+st_eyebrow:"Notre histoire",st_h2:"L'excellence du terroir d'Adassil, façonnée par nos mains",
+st_p1:"La coopérative Fizoukena est installée à Douar Ighrman, Adassil, dans la province de Chichaoua. Elle réunit des producteurs de la région autour d'un même engagement : proposer des produits naturels, authentiques et de qualité, issus du terroir marocain.",
+st_p2:"Du thym parfumé de ces montagnes naît un miel authentique. Des amandes et de l'huile d'argan naît l'amlou, partagé par les familles de la région depuis toujours.",
+v1t:"Authentique",v1d:"Des recettes et un savoir-faire respectés.",v2t:"Naturel",v2d:"Pas de conservateurs, que du produit.",v3t:"Solidaire",v3d:"Un revenu juste pour les familles productrices.",
+alt_carte:"Carte de visite de la coopérative Fizoukena, décorée de rayons de miel et de branches d'olivier",
+te_eyebrow:"Chichaoua · Haut Atlas",te_h2:"Chaque goutte compte",te_p:"Entre montagnes, vallées et plantes sauvages, le terroir d'Adassil donne à nos miels leurs parfums uniques. Nous veillons à les préserver sans jamais dénaturer le savoir-faire.",
+sd_eyebrow:"Venez nous rencontrer",sd_h2:"Dégustation offerte sur nos stands",sd_p:"Goûtez avant de choisir. Sur nos stands, chaque produit est présenté avec son nom et son prix, et notre équipe vous explique l'origine de chaque miel.",
+sd_l1:"Panneau de prix pour chaque produit",sd_l2:"Dégustation offerte",sd_l3:"QR code vers notre compte Instagram",sd_cap:"Simulation d'aménagement du stand (proposition).",
+alt_stand:"Simulation du stand de la coopérative Fizoukena avec panneau Dégustation offerte",
+or_eyebrow:"Commander",or_h2:"Passez votre commande",or_lead:"Choisissez vos quantités et laissez vos coordonnées. La coopérative confirmera avec vous la disponibilité, la livraison et le paiement.",
+or_products:"Produits",or_total:"Total",or_name:"Nom et prénom",or_phone:"Téléphone (WhatsApp)",or_addr:"Adresse de livraison",or_pay:"Mode de paiement",
+pay_cash:"Espèces",pay_card:"Carte",pay_transfer:"Virement",pay_other:"Autre",or_notes:"Remarques (facultatif)",or_fee:"Les éventuels frais de livraison sont confirmés par la coopérative.",
+or_submit:"Envoyer ma commande",or_sending:"Envoi…",err_empty:"Choisissez au moins un produit.",err_name:"Veuillez indiquer votre nom.",err_phone:"Veuillez indiquer un numéro de téléphone valide.",err_addr:"Veuillez indiquer une adresse de livraison.",
+done_sent_t:"Commande reçue !",done_sent_p:"Merci. La coopérative vous contactera pour confirmer la livraison et le paiement. Vous pouvez aussi nous écrire sur WhatsApp.",
+done_prep_t:"Commande prête à envoyer",done_prep_p:"Dernière étape : envoyez-la à la coopérative sur WhatsApp pour qu'elle la valide.",
+done_ref:"N° de commande",done_wa:"Envoyer sur WhatsApp",done_copy:"Copier la commande",done_copied:"Copié !",done_new:"Nouvelle commande",cur:"DH",
+ct_eyebrow:"Restons en contact",ct_h2:"Une question, une commande ?",ct_lead:"Écrivez-nous : nous vous répondons avec plaisir et vous proposons une dégustation.",ct_wa:"WhatsApp",ct_mail:"E-mail",
+ct_addr:"Coopérative agricole Fizoukena · Douar Ighrman, Adassil, province de Chichaoua, Maroc",foot:"© 2026 Coopérative Fizoukena · Site réalisé avec l'équipe étudiante Al Wassl, ENCG Marrakech.",alt_logo:"Logo de la coopérative Fizoukena"},
+
+en:{title:"Fizoukena Cooperative — Honey and amlou from Adassil",
+nav_products:"Products",nav_story:"Our story",nav_order:"Order",nav_contact:"Contact",
+hero_eyebrow:"Agricultural cooperative · Adassil, Chichaoua",hero_h1:"A drop of honey, a craft of the land",
+hero_p:"Thyme, carob and lemon-tree honey, pollen and almond amlou: natural, authentic, quality products from the mountains of Adassil.",
+hero_b1:"Discover our products",hero_b2:"Order now",
+band1:"100% natural",band2:"No preservatives",band3:"Products of the Adassil terroir",band4:"Know-how passed down by local families",
+prod_eyebrow:"Our products",prod_h2:"From the apiary to your table",prod_lead:"Every jar tells the story of the mountain: fragrant thyme for the honey, almonds and argan oil for the amlou.",
+alt_miels:"Jars of honey and pollen in front of snow-capped mountains",alt_amlou:"Jars of amlou in two sizes",
+c1_title:"Honeys & pollen",c2_title:"Amlou",p1:"Herb honey",p2:"Carob honey",p3:"Lemon-tree honey",p4:"Almond amlou",p5:"Peanut amlou",
+amlou_note:"Available in two sizes. Free tasting at our stands.",
+prices_note:"Prices confirmed with the cooperative on 12 December 2026. Order online below: the cooperative will confirm availability and delivery.",
+st_eyebrow:"Our story",st_h2:"The excellence of the Adassil terroir, shaped by our hands",
+st_p1:"The Fizoukena cooperative is based in Douar Ighrman, Adassil, in Chichaoua province. It brings together local producers around one commitment: offering natural, authentic, quality products from the Moroccan terroir.",
+st_p2:"From the fragrant thyme of these mountains comes an authentic honey. From almonds and argan oil comes amlou, shared by local families since time immemorial.",
+v1t:"Authentic",v1d:"Time-honoured recipes and know-how.",v2t:"Natural",v2d:"No preservatives, just the product.",v3t:"Supportive",v3d:"A fair income for producer families.",
+alt_carte:"Fizoukena cooperative business card decorated with honeycombs and olive branches",
+te_eyebrow:"Chichaoua · High Atlas",te_h2:"Every drop counts",te_p:"Between mountains, valleys and wild plants, the Adassil terroir gives our honeys their unique aromas. We protect them without ever distorting our know-how.",
+sd_eyebrow:"Come and meet us",sd_h2:"Free tasting at our stands",sd_p:"Taste before you choose. At our stands each product is shown with its name and price, and our team explains where each honey comes from.",
+sd_l1:"A price sign for every product",sd_l2:"Free tasting",sd_l3:"QR code to our Instagram account",sd_cap:"Stand layout simulation (proposal).",
+alt_stand:"Simulated Fizoukena cooperative stand with a Free tasting sign",
+or_eyebrow:"Order",or_h2:"Place your order",or_lead:"Choose your quantities and leave your details. The cooperative will confirm availability, delivery and payment with you.",
+or_products:"Products",or_total:"Total",or_name:"Full name",or_phone:"Phone (WhatsApp)",or_addr:"Delivery address",or_pay:"Payment method",
+pay_cash:"Cash",pay_card:"Card",pay_transfer:"Bank transfer",pay_other:"Other",or_notes:"Notes (optional)",or_fee:"Any delivery fee will be confirmed by the cooperative.",
+or_submit:"Send my order",or_sending:"Sending…",err_empty:"Please choose at least one product.",err_name:"Please enter your name.",err_phone:"Please enter a valid phone number.",err_addr:"Please enter a delivery address.",
+done_sent_t:"Order received!",done_sent_p:"Thank you. The cooperative will contact you to confirm delivery and payment. You can also message us on WhatsApp.",
+done_prep_t:"Order ready to send",done_prep_p:"Last step: send it to the cooperative on WhatsApp so they can confirm it.",
+done_ref:"Order no.",done_wa:"Send on WhatsApp",done_copy:"Copy order",done_copied:"Copied!",done_new:"New order",cur:"MAD",
+ct_eyebrow:"Stay in touch",ct_h2:"A question or an order?",ct_lead:"Write to us: we'll be happy to answer and offer you a tasting.",ct_wa:"WhatsApp",ct_mail:"Email",
+ct_addr:"Fizoukena agricultural cooperative · Douar Ighrman, Adassil, Chichaoua province, Morocco",foot:"© 2026 Fizoukena Cooperative · Website made with the Al Wassl student team, ENCG Marrakech.",alt_logo:"Fizoukena cooperative logo"},
+
+es:{title:"Cooperativa Fizoukena — Miel y amlou de Adassil",
+nav_products:"Productos",nav_story:"Nuestra historia",nav_order:"Pedir",nav_contact:"Contacto",
+hero_eyebrow:"Cooperativa agrícola · Adassil, Chichaoua",hero_h1:"Una gota de miel, un saber hacer de la tierra",
+hero_p:"Miel de tomillo, de algarrobo y de limonero, polen y amlou de almendras: productos naturales, auténticos y de calidad, de las montañas de Adassil.",
+hero_b1:"Descubrir nuestros productos",hero_b2:"Hacer un pedido",
+band1:"100 % natural",band2:"Sin conservantes",band3:"Productos del terruño de Adassil",band4:"Saber hacer transmitido por las familias de la región",
+prod_eyebrow:"Nuestros productos",prod_h2:"Del colmenar a tu mesa",prod_lead:"Cada tarro cuenta la historia de la montaña: tomillo fragante para la miel, almendras y aceite de argán para el amlou.",
+alt_miels:"Tarros de miel y polen frente a montañas nevadas",alt_amlou:"Tarros de amlou en dos tamaños",
+c1_title:"Mieles y polen",c2_title:"Amlou",p1:"Miel de hierbas",p2:"Miel de algarrobo",p3:"Miel de limonero",p4:"Amlou de almendras",p5:"Amlou de cacahuetes",
+amlou_note:"Disponible en dos tamaños. Degustación gratuita en nuestros puestos.",
+prices_note:"Precios confirmados con la cooperativa el 12 de diciembre de 2026. Haz tu pedido abajo: la cooperativa confirmará la disponibilidad y la entrega.",
+st_eyebrow:"Nuestra historia",st_h2:"La excelencia del terruño de Adassil, hecha con nuestras manos",
+st_p1:"La cooperativa Fizoukena se encuentra en Douar Ighrman, Adassil, provincia de Chichaoua. Reúne a productores de la región con un mismo compromiso: ofrecer productos naturales, auténticos y de calidad, procedentes del terruño marroquí.",
+st_p2:"Del tomillo fragante de estas montañas nace una miel auténtica. De las almendras y el aceite de argán nace el amlou, compartido por las familias de la región desde siempre.",
+v1t:"Auténtico",v1d:"Recetas y saber hacer respetados.",v2t:"Natural",v2d:"Sin conservantes, solo producto.",v3t:"Solidario",v3d:"Un ingreso justo para las familias productoras.",
+alt_carte:"Tarjeta de visita de la cooperativa Fizoukena decorada con panales y ramas de olivo",
+te_eyebrow:"Chichaoua · Alto Atlas",te_h2:"Cada gota cuenta",te_p:"Entre montañas, valles y plantas silvestres, el terruño de Adassil da a nuestras mieles sus aromas únicos. Los preservamos sin desvirtuar nunca nuestro saber hacer.",
+sd_eyebrow:"Ven a conocernos",sd_h2:"Degustación gratuita en nuestros puestos",sd_p:"Prueba antes de elegir. En nuestros puestos cada producto se presenta con su nombre y su precio, y nuestro equipo te explica el origen de cada miel.",
+sd_l1:"Un cartel de precio para cada producto",sd_l2:"Degustación gratuita",sd_l3:"Código QR a nuestra cuenta de Instagram",sd_cap:"Simulación de la disposición del puesto (propuesta).",
+alt_stand:"Simulación del puesto de la cooperativa Fizoukena con un cartel de degustación gratuita",
+or_eyebrow:"Pedido",or_h2:"Haz tu pedido",or_lead:"Elige las cantidades y déjanos tus datos. La cooperativa confirmará contigo la disponibilidad, la entrega y el pago.",
+or_products:"Productos",or_total:"Total",or_name:"Nombre y apellidos",or_phone:"Teléfono (WhatsApp)",or_addr:"Dirección de entrega",or_pay:"Forma de pago",
+pay_cash:"Efectivo",pay_card:"Tarjeta",pay_transfer:"Transferencia",pay_other:"Otro",or_notes:"Observaciones (opcional)",or_fee:"La cooperativa confirmará los posibles gastos de envío.",
+or_submit:"Enviar mi pedido",or_sending:"Enviando…",err_empty:"Elige al menos un producto.",err_name:"Indica tu nombre.",err_phone:"Indica un número de teléfono válido.",err_addr:"Indica una dirección de entrega.",
+done_sent_t:"¡Pedido recibido!",done_sent_p:"Gracias. La cooperativa te contactará para confirmar la entrega y el pago. También puedes escribirnos por WhatsApp.",
+done_prep_t:"Pedido listo para enviar",done_prep_p:"Último paso: envíalo a la cooperativa por WhatsApp para que lo confirme.",
+done_ref:"N.º de pedido",done_wa:"Enviar por WhatsApp",done_copy:"Copiar pedido",done_copied:"¡Copiado!",done_new:"Nuevo pedido",cur:"MAD",
+ct_eyebrow:"Seguimos en contacto",ct_h2:"¿Una pregunta o un pedido?",ct_lead:"Escríbenos: te respondemos encantados y te ofrecemos una degustación.",ct_wa:"WhatsApp",ct_mail:"Correo electrónico",
+ct_addr:"Cooperativa agrícola Fizoukena · Douar Ighrman, Adassil, provincia de Chichaoua, Marruecos",foot:"© 2026 Cooperativa Fizoukena · Sitio creado con el equipo estudiantil Al Wassl, ENCG Marrakech.",alt_logo:"Logotipo de la cooperativa Fizoukena"},
+
+ar:{title:"تعاونية فيزوكنا — عسل وأملو من أداسيل",
+nav_products:"المنتجات",nav_story:"قصتنا",nav_order:"اطلب الآن",nav_contact:"اتصل بنا",
+hero_eyebrow:"تعاونية فلاحية · أداسيل، شيشاوة",hero_h1:"قطرة عسل، وخبرة أصيلة من أرض المنطقة",
+hero_p:"عسل الزعتر والخروب والليمون، وحبوب اللقاح، وأملو اللوز: منتجات طبيعية وأصيلة وعالية الجودة من جبال أداسيل.",
+hero_b1:"اكتشف منتجاتنا",hero_b2:"اطلب الآن",
+band1:"طبيعي 100٪",band2:"بدون مواد حافظة",band3:"منتجات من أرض أداسيل",band4:"خبرة متوارثة عن أسر المنطقة",
+prod_eyebrow:"منتجاتنا",prod_h2:"من المنحل إلى مائدتك",prod_lead:"كل برطمان يحكي قصة الجبل: الزعتر العطر للعسل، واللوز وزيت الأركان للأملو.",
+alt_miels:"برطمانات عسل وحبوب اللقاح أمام جبال مكسوة بالثلوج",alt_amlou:"برطمانات أملو بحجمين",
+c1_title:"العسل وحبوب اللقاح",c2_title:"أملو",p1:"عسل الأعشاب",p2:"عسل الخروب",p3:"عسل الليمون",p4:"أملو اللوز",p5:"أملو الكاوكاو",
+amlou_note:"متوفر بحجمين. تذوّق مجاني في أكشاكنا.",
+prices_note:"أسعار مؤكدة مع التعاونية بتاريخ 12 دجنبر 2026. اطلب عبر الموقع أدناه، وستؤكد لك التعاونية التوفر والتوصيل.",
+st_eyebrow:"قصتنا",st_h2:"تميّز أرض أداسيل، بصناعة أيدينا",
+st_p1:"تقع تعاونية فيزوكنا بدوار إيغرمان، أداسيل، بإقليم شيشاوة. تجمع منتجي المنطقة حول التزام واحد: تقديم منتجات طبيعية وأصيلة وعالية الجودة من تراب المغرب.",
+st_p2:"من زعتر هذه الجبال العطر يولد عسل أصيل، ومن اللوز وزيت الأركان يولد الأملو، الذي تتقاسمه أسر المنطقة منذ القدم.",
+v1t:"أصيل",v1d:"وصفات وخبرة محترمة.",v2t:"طبيعي",v2d:"بدون مواد حافظة، المنتج فقط.",v3t:"تضامني",v3d:"دخل عادل للأسر المنتجة.",
+alt_carte:"بطاقة زيارة تعاونية فيزوكنا مزينة بخلايا النحل وأغصان الزيتون",
+te_eyebrow:"شيشاوة · الأطلس الكبير",te_h2:"كل قطرة لها قيمتها",te_p:"بين الجبال والوديان والنباتات البرية، تمنح أرض أداسيل عسلنا نكهاته الفريدة. نحافظ عليها دون المساس بخبرتنا الأصيلة.",
+sd_eyebrow:"تعالوا للقائنا",sd_h2:"تذوّق مجاني في أكشاكنا",sd_p:"تذوّق قبل أن تختار. في أكشاكنا يُعرض كل منتج باسمه وسعره، ويشرح فريقنا أصل كل عسل.",
+sd_l1:"لافتة سعر لكل منتج",sd_l2:"تذوّق مجاني",sd_l3:"رمز QR لحسابنا على إنستغرام",sd_cap:"محاكاة لتصميم الكشك (اقتراح).",
+alt_stand:"محاكاة لكشك تعاونية فيزوكنا مع لافتة التذوّق المجاني",
+or_eyebrow:"اطلب",or_h2:"أرسل طلبك",or_lead:"اختر الكميات واترك بياناتك. ستؤكد لك التعاونية التوفر والتوصيل والدفع.",
+or_products:"المنتجات",or_total:"المجموع",or_name:"الاسم الكامل",or_phone:"الهاتف (واتساب)",or_addr:"عنوان التوصيل",or_pay:"طريقة الدفع",
+pay_cash:"نقدًا",pay_card:"بطاقة",pay_transfer:"تحويل بنكي",pay_other:"أخرى",or_notes:"ملاحظات (اختياري)",or_fee:"تؤكد التعاونية رسوم التوصيل إن وُجدت.",
+or_submit:"إرسال الطلب",or_sending:"جارٍ الإرسال…",err_empty:"اختر منتجًا واحدًا على الأقل.",err_name:"المرجو إدخال اسمك.",err_phone:"المرجو إدخال رقم هاتف صالح.",err_addr:"المرجو إدخال عنوان التوصيل.",
+done_sent_t:"تم استلام الطلب!",done_sent_p:"شكرًا لك. ستتصل بك التعاونية لتأكيد التوصيل والدفع. يمكنك أيضًا مراسلتنا عبر واتساب.",
+done_prep_t:"الطلب جاهز للإرسال",done_prep_p:"الخطوة الأخيرة: أرسله إلى التعاونية عبر واتساب لتؤكده.",
+done_ref:"رقم الطلب",done_wa:"إرسال عبر واتساب",done_copy:"نسخ الطلب",done_copied:"تم النسخ!",done_new:"طلب جديد",cur:"درهم",
+ct_eyebrow:"لنبقَ على تواصل",ct_h2:"سؤال أو طلب؟",ct_lead:"راسلونا: يسعدنا الرد عليكم وتقديم تذوّق لكم.",ct_wa:"واتساب",ct_mail:"البريد الإلكتروني",
+ct_addr:"تعاونية فيزوكنا الفلاحية · دوار إيغرمان، أداسيل، إقليم شيشاوة، المغرب",foot:"© 2026 تعاونية فيزوكنا · موقع أنجزه فريق الطلبة «الوصل»، ENCG مراكش.",alt_logo:"شعار تعاونية فيزوكنا"}
+};
+
+let lang="fr",lastOrder=null,lastSent=false;
+const $=id=>document.getElementById(id);
+const t=k=>(T[lang]&&T[lang][k])||T.fr[k]||k;
+const money=n=>n+" "+t("cur");
+
+function buildLines(){
+ $("olines").innerHTML=PRODUCTS.map(p=>`<div class="oline"><div><div class="nm" data-i18n="${p.key}"></div><div class="up" data-price="${p.code}"></div></div>
+ <div class="step"><button type="button" data-d="-1" data-c="${p.code}" aria-label="−">−</button><input id="q-${p.code}" type="number" min="0" max="99" value="0" inputmode="numeric" aria-label="${p.fr}" dir="ltr"><button type="button" data-d="1" data-c="${p.code}" aria-label="+">+</button></div>
+ <div class="lt" id="lt-${p.code}"></div></div>`).join("");
+}
+function qty(c){const v=parseInt($("q-"+c).value,10);return Number.isFinite(v)?Math.min(99,Math.max(0,v)):0}
+function recalc(){
+ let tot=0;
+ PRODUCTS.forEach(p=>{const q=qty(p.code);tot+=q*p.price;$("lt-"+p.code).textContent=q?money(q*p.price):"";document.querySelector(`[data-price="${p.code}"]`).textContent=money(p.price)});
+ $("grand").textContent=money(tot);
+}
+function renderDone(){
+ if(!lastOrder)return;
+ $("doneT").textContent=t(lastSent?"done_sent_t":"done_prep_t");
+ $("doneP").textContent=t(lastSent?"done_sent_p":"done_prep_p");
+ $("doneRef").textContent=lastOrder.orderId;
+ const ul=$("doneList");ul.textContent="";
+ lastOrder.lines.forEach(l=>{const p=PRODUCTS.find(x=>x.code===l.code);const li=document.createElement("li");const a=document.createElement("span");a.textContent=l.qty+" × "+t(p.key);const b=document.createElement("b");b.textContent=money(l.qty*p.price);li.append(a,b);ul.append(li)});
+ const li=document.createElement("li");const a=document.createElement("span");a.textContent=t("or_total");const b=document.createElement("b");b.textContent=money(lastOrder.total);li.append(a,b);ul.append(li);
+}
+function apply(l){
+ lang=T[l]?l:"fr";
+ const r=document.documentElement;r.lang=lang;r.dir=lang==="ar"?"rtl":"ltr";
+ document.title=t("title");
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll("[data-i18n-alt]").forEach(e=>e.alt=t(e.dataset.i18nAlt));
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ if($("submitBtn").disabled===false)$("submitBtn").textContent=t("or_submit");
+ recalc();renderDone();
+ try{localStorage.setItem("fz-lang",lang)}catch(e){}
+}
+function orderMessage(o){
+ const L=o.lines.map(l=>{const p=PRODUCTS.find(x=>x.code===l.code);return "- "+l.qty+" × "+p.fr+" ("+(l.qty*p.price)+" DH)"}).join("\n");
+ return "Bonjour Fizoukena, je souhaite commander (réf. "+o.orderId+") :\n"+L+"\nTotal : "+o.total+" DH\nNom : "+o.client+"\nTéléphone : "+o.phone+"\nAdresse : "+o.address+"\nPaiement : "+o.payment+(o.notes?"\nRemarques : "+o.notes:"")+"\nLangue du client : "+o.lang.toUpperCase();
+}
+function newId(){const d=new Date(),p=n=>String(n).padStart(2,"0");return "W-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
+
+document.addEventListener("click",e=>{
+ const lb=e.target.closest(".lang button");if(lb){apply(lb.dataset.lang);return}
+ const sb=e.target.closest(".step button");if(sb){const i=$("q-"+sb.dataset.c);i.value=Math.min(99,Math.max(0,qty(sb.dataset.c)+Number(sb.dataset.d)));i.dispatchEvent(new Event("input",{bubbles:true}))}
+});
+$("orderForm").addEventListener("input",recalc);
+$("newBtn").addEventListener("click",()=>{$("done").style.display="none";$("orderForm").style.display="block";PRODUCTS.forEach(p=>$("q-"+p.code).value=0);recalc();$("commander").scrollIntoView({behavior:"smooth"})});
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(orderMessage(lastOrder));$("copyBtn").textContent=t("done_copied");setTimeout(()=>$("copyBtn").textContent=t("done_copy"),1800)}catch(x){}});
+$("orderForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const lines=PRODUCTS.filter(p=>qty(p.code)>0).map(p=>({code:p.code,qty:qty(p.code)}));
+ const name=$("o-name").value.trim(),phone=$("o-phone").value.trim(),addr=$("o-addr").value.trim();
+ const err=m=>{$("err").textContent=t(m)};
+ if(!lines.length)return err("err_empty");
+ if(!name)return err("err_name");
+ if(!/^\+?[\d\s().-]{8,}$/.test(phone))return err("err_phone");
+ if(!addr)return err("err_addr");
+ $("err").textContent="";
+ const order={orderId:newId(),date:new Date().toISOString(),client:name,phone:phone,address:addr,payment:$("o-pay").value,notes:$("o-notes").value.trim(),lang:lang,lines:lines,total:lines.reduce((s,l)=>s+l.qty*PRODUCTS.find(p=>p.code===l.code).price,0)};
+ if($("o-hp").value)return;
+ const btn=$("submitBtn");btn.disabled=true;btn.textContent=t("or_sending");
+ let sent=false;
+ if(ORDER_ENDPOINT){try{await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)});sent=true}catch(x){sent=false}}
+ btn.disabled=false;btn.textContent=t("or_submit");
+ lastOrder=order;lastSent=sent;
+ $("waBtn").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(orderMessage(order));
+ renderDone();
+ $("orderForm").style.display="none";$("done").style.display="block";$("done").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+buildLines();
+let start="fr";
+try{start=localStorage.getItem("fz-lang")||""}catch(e){}
+if(!T[start]){const n=(navigator.language||"fr").slice(0,2);start=T[n]?n:"fr"}
+apply(start);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
